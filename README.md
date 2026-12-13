@@ -50,3 +50,16 @@ Together, these queries show how SQL answers real operational questions directly
 * **Joins (`INNER` vs. `LEFT`)** separate active sales activity from missing links, such as registered customers who have never placed an order.
 * **Conditional Aggregation (`CASE`, `SUM`, `AVG`)** measures carrier shipping times, freight costs, and late-delivery rates side by side.
 * **CTEs (`WITH`) and Subqueries** handle multi-step comparisons, like measuring each rep's revenue against the overall team average, without exporting data to a spreadsheet.
+
+## SQL Queries Overview
+
+All six queries live in `FinalScript.sql` and run directly against `northwind-data.db` in DBeaver:
+
+| Query | Key SQL Concepts | Purpose |
+| :--- | :--- | :--- |
+| **1. Revenue by Category** | `JOIN`, `GROUP BY`, `SUM`, `COUNT`, `ROUND` | Identify which product categories generate the most revenue accounting for line-item discounts and order volume. |
+| **2. Customer Activity & Inactive Accounts** | `LEFT JOIN`, `COALESCE`, `COUNT`, `SUM` | Evaluate total spend across all registered customers and use LEFT JOIN to uncover accounts that have never placed an order. |
+| **3. Above-Average Priced Products** | `INNER JOIN`, Subqueries, `WHERE`, `AVG` | Filter active products whose unit price exceeds the overall catalog average to see our most expensive items. |
+| **4. Annual Sales Trend (2016-2018)** | CTE (`WITH`), `CASE`, `LIKE`, `AVG` | Aggregate order totals first in a CTE and then track annual order volume, net revenue, and average order value across years. |
+| **5. Employee Sales vs. Team Average** | CTE (`WITH`), Subquery, `INNER JOIN`, `AVG` | Rank sales reps by total net revenue generated and compare each employee's output against the team-wide average. |
+| **6. Shipping Carrier Efficiency** | `INNER JOIN`, `JULIANDAY`, `CASE`, `AVG` | Compare freight costs, transit times, and late shipments across shipping carriers for all fulfilled orders.  |
